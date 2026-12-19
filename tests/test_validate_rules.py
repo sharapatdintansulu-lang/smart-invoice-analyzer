@@ -1,7 +1,14 @@
 from datetime import date, timedelta
 
 from validate.models import Document, LineItem
-from validate.rules import check_date, check_duplicate, check_total, check_vat
+from validate.rules import (
+    check_bin,
+    check_date,
+    check_duplicate,
+    check_total,
+    check_vat,
+    validate_document,
+)
 
 
 def test_check_total_accepts_subtotal_within_tolerance():
@@ -103,3 +110,35 @@ def test_check_duplicate_finds_matching_document():
 
 def test_check_duplicate_ignores_missing_identity_fields():
     assert check_duplicate(Document(), [Document()]) == []
+
+
+def test_check_bin_accepts_valid_first_calculation():
+    assert check_bin("123456789013") == []
+
+
+def test_check_bin_accepts_valid_second_calculation():
+    assert check_bin("100000000205") == []
+
+
+def test_check_bin_rejects_wrong_length():
+    assert check_bin("123") == ["BIN/IIN must contain exactly 12 digits"]
+
+
+def test_check_bin_rejects_non_digits():
+    assert check_bin("12345678901A") == ["BIN/IIN must contain exactly 12 digits"]
+
+
+def test_check_bin_rejects_wrong_check_digit():
+    assert check_bin("123456789014") == ["Invalid BIN/IIN check digit"]
+
+
+def test_validate_document_runs_supplier_and_buyer_bin_checks():
+    doc = Document(
+        document_date=date.today(),
+        supplier_bin="123",
+        buyer_bin="456",
+    )
+
+    errors = validate_document(doc, [])
+
+    assert errors.count("BIN/IIN must contain exactly 12 digits") == 2

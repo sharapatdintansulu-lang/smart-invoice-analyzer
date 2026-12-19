@@ -78,6 +78,50 @@ def check_duplicate(
     return []
 
 
+def check_bin(bin: str | None) -> list[str]:
+    """Check a Kazakhstan BIN/IIN's length and check digit."""
+    if bin is None or len(bin) != 12 or not bin.isdigit():
+        return ["BIN/IIN must contain exactly 12 digits"]
+
+    first_11 = bin[:11]
+    expected = sum(
+        int(digit) * weight
+        for digit, weight in zip(first_11, range(1, 12))
+    ) % 11
+
+    if expected == 10:
+        expected = sum(
+            int(digit) * weight
+            for digit, weight in zip(
+                first_11,
+                (3, 4, 5, 6, 7, 8, 9, 10, 11, 1, 2),
+            )
+        ) % 11
+
+    if expected == 10 or expected != int(bin[11]):
+        return ["Invalid BIN/IIN check digit"]
+    return []
+
+
+def validate_document(
+    doc: Document,
+    previous_docs: Iterable[Document],
+) -> list[str]:
+    """Run every document validation rule and return all errors."""
+    errors = []
+    errors.extend(check_total(doc))
+    errors.extend(check_vat(doc))
+    errors.extend(check_date(doc))
+    errors.extend(check_duplicate(doc, previous_docs))
+
+    if doc.supplier_bin is not None:
+        errors.extend(check_bin(doc.supplier_bin))
+    if doc.buyer_bin is not None:
+        errors.extend(check_bin(doc.buyer_bin))
+
+    return errors
+
+
 def _subtract_five_calendar_years(today: date) -> date:
     """Subtract five years, handling February 29 safely."""
     try:
