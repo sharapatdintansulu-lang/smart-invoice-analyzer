@@ -1,0 +1,7 @@
+{
+  "supplier_bin": "123",
+  "line_items": [{"amount": 1000}],
+  "subtotal": 500,
+  "total": 500,
+  "expected_errors": ["check_date", "check_bin", "check_total"]
+}

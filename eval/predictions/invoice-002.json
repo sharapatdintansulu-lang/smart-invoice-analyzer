@@ -1,0 +1,9 @@
+{
+  "supplier_name": "Steppe Services",
+  "supplier_bin": "123456789013",
+  "document_number": "INV-002",
+  "document_date": "2025-11-04",
+  "subtotal": 2500,
+  "vat_amount": 300,
+  "total": 2800
+}

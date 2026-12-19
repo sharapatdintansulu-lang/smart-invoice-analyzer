@@ -1,0 +1,6 @@
+{
+  "document_date": "2026-03-15",
+  "subtotal": 1000,
+  "vat_amount": 100,
+  "expected_errors": ["check_vat"]
+}
