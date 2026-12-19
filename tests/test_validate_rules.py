@@ -23,6 +23,12 @@ def test_check_total_accepts_subtotal_within_tolerance():
     assert check_total(doc) == []
 
 
+def test_check_total_skips_comparison_when_line_items_are_empty():
+    doc = Document(subtotal=1000, total=1160)
+
+    assert check_total(doc) == []
+
+
 def test_check_total_accepts_matching_total_when_subtotal_differs():
     doc = Document(
         line_items=[LineItem(amount=100), LineItem(amount=200)],

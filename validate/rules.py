@@ -6,6 +6,9 @@ from validate.models import Document
 
 def check_total(doc: Document) -> list[str]:
     """Check that line item amounts match the subtotal or total."""
+    if not doc.line_items:
+        return []
+
     line_total = sum(
         item.amount
         for item in doc.line_items

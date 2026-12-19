@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -154,6 +155,31 @@ def evaluate_injected_directory(injected_dir: Path) -> tuple[int, int]:
     return sum(found for found, _ in totals), sum(expected for _, expected in totals)
 
 
+def evaluate_gold_false_alarms(
+    gold_dir: Path,
+) -> tuple[int, int, dict[str, list[str]]]:
+    """Return false-alarm count, document count, and fired rules by filename."""
+    paths = sorted(gold_dir.glob("*.json"))
+    if not paths:
+        raise FileNotFoundError(f"No gold JSON files found in {gold_dir}")
+
+    previous_documents = []
+    false_alarms = {}
+    for path in paths:
+        document = Document.model_validate_json(path.read_text(encoding="utf-8"))
+        errors = validate_document(document, previous_documents)
+        previous_documents.append(document)
+        fired_rules = [
+            rule
+            for rule, messages in RULE_ERRORS.items()
+            if any(message in errors for message in messages)
+        ]
+        if errors:
+            false_alarms[path.name] = fired_rules
+
+    return len(false_alarms), len(paths), false_alarms
+
+
 def format_metrics_table(metrics: dict[str, dict[str, int | float]]) -> str:
     """Format field and overall metrics as a plain-text table."""
     headers = ("Field", "TP", "FP", "FN", "Precision", "Recall", "F1")
@@ -182,17 +208,77 @@ def format_metrics_table(metrics: dict[str, dict[str, int | float]]) -> str:
     return "\n".join(output)
 
 
-def main() -> None:
+def format_comparison_table(
+    system_metrics: dict[str, dict[str, dict[str, int | float]]],
+) -> str:
+    """Format overall precision, recall, and F1 for each prediction system."""
+    headers = ("System", "Precision", "Recall", "F1")
+    rows = [
+        [
+            system,
+            f'{metrics["overall"]["precision"]:.3f}',
+            f'{metrics["overall"]["recall"]:.3f}',
+            f'{metrics["overall"]["f1"]:.3f}',
+        ]
+        for system, metrics in system_metrics.items()
+    ]
+    widths = [
+        max(len(header), *(len(row[index]) for row in rows))
+        for index, header in enumerate(headers)
+    ]
+    line = "-+-".join("-" * width for width in widths)
+    output = [" | ".join(header.ljust(widths[index]) for index, header in enumerate(headers)), line]
+    output.extend(
+        " | ".join(value.ljust(widths[index]) for index, value in enumerate(row))
+        for row in rows
+    )
+    return "\n".join(output)
+
+
+def main(argv: list[str] | None = None) -> None:
     """Run extraction and injected-error evaluations using repository datasets."""
     eval_dir = Path(__file__).resolve().parent
-    gold, predictions = load_document_pairs(eval_dir / "gold", eval_dir / "predictions")
-    metrics = calculate_metrics(gold, predictions)
-    print("Extraction quality")
-    print(format_metrics_table(metrics))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--predictions",
+        nargs="+",
+        type=Path,
+        default=[eval_dir / "predictions" / "llm"],
+        metavar="FOLDER",
+        help="one or more folders containing prediction JSON files",
+    )
+    args = parser.parse_args(argv)
+
+    gold_dir = eval_dir / "gold"
+    system_metrics = {}
+    for prediction_dir in args.predictions:
+        gold, predictions = load_document_pairs(gold_dir, prediction_dir)
+        metrics = calculate_metrics(gold, predictions)
+        system_name = prediction_dir.name
+        system_metrics[system_name] = metrics
+        print(f"Extraction quality: {system_name}")
+        print(format_metrics_table(metrics))
+
+    print("\nSystem comparison")
+    print(format_comparison_table(system_metrics))
 
     detected, expected = evaluate_injected_directory(eval_dir / "injected")
     share = detected / expected if expected else 0.0
     print(f"\nInjected errors detected: {detected}/{expected} ({share:.1%})")
+
+    false_alarm_count, document_count, false_alarms = evaluate_gold_false_alarms(
+        gold_dir
+    )
+    false_alarm_rate = false_alarm_count / document_count
+    print(
+        f"\nGold validation false alarms: "
+        f"{false_alarm_count}/{document_count} ({false_alarm_rate:.1%})"
+    )
+    if false_alarms:
+        for filename, rules in false_alarms.items():
+            print(f"  {filename}: {', '.join(rules)}")
+    else:
+        print("  Rules fired: none")
 
 
 if __name__ == "__main__":

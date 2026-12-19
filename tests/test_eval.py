@@ -1,14 +1,19 @@
 import json
+from datetime import date
+from pathlib import Path
 
 import pytest
 
 from eval.run_eval import (
     calculate_metrics,
+    evaluate_gold_false_alarms,
     evaluate_injected_directory,
     evaluate_injected_file,
+    format_comparison_table,
     format_metrics_table,
     is_present,
     load_document_pairs,
+    main,
     _add_rates,
     values_equal,
 )
@@ -132,6 +137,22 @@ def test_evaluate_injected_directory_aggregates_examples(tmp_path):
     assert evaluate_injected_directory(tmp_path) == (2, 2)
 
 
+def test_evaluate_gold_false_alarms_counts_documents_and_lists_rules(tmp_path):
+    (tmp_path / "valid.json").write_text(
+        json.dumps({"document_date": date.today().isoformat()}),
+        encoding="utf-8",
+    )
+    (tmp_path / "missing-date.json").write_text("{}", encoding="utf-8")
+
+    false_alarm_count, document_count, false_alarms = evaluate_gold_false_alarms(
+        tmp_path
+    )
+
+    assert false_alarm_count == 1
+    assert document_count == 2
+    assert false_alarms == {"missing-date.json": ["check_date"]}
+
+
 def test_format_metrics_table_includes_field_and_overall_rows():
     metrics = calculate_metrics(
         [Document(supplier_name="Acme")],
@@ -143,3 +164,47 @@ def test_format_metrics_table_includes_field_and_overall_rows():
     assert "supplier_name" in table
     assert "overall" in table
     assert "Precision" in table
+
+
+def test_format_comparison_table_includes_systems_and_overall_rates():
+    metrics = calculate_metrics(
+        [Document(supplier_name="Acme")],
+        [Document(supplier_name="Acme")],
+    )
+
+    table = format_comparison_table({"llm": metrics, "baseline": metrics})
+
+    assert "System" in table
+    assert "llm" in table
+    assert "baseline" in table
+    assert "Precision" in table
+    assert "Recall" in table
+    assert "F1" in table
+
+
+def test_main_evaluates_multiple_prediction_folders(capsys):
+    eval_dir = Path(__file__).resolve().parents[1] / "eval"
+
+    main(
+        [
+            "--predictions",
+            str(eval_dir / "predictions" / "llm"),
+            str(eval_dir / "predictions" / "baseline"),
+        ]
+    )
+
+    output = capsys.readouterr().out
+    assert "Extraction quality: llm" in output
+    assert "Extraction quality: baseline" in output
+    assert "System comparison" in output
+    assert "Injected errors detected:" in output
+    assert "Gold validation false alarms:" in output
+
+
+def test_main_defaults_to_llm_predictions(capsys):
+    main([])
+
+    output = capsys.readouterr().out
+    assert "Extraction quality: llm" in output
+    assert "System comparison" in output
+    assert "Gold validation false alarms:" in output

@@ -8,3 +8,4 @@
 - Do not add a library without explaining why.
 - After each change, run the tests (pytest) and report the result.
 - VAT in Kazakhstan: 16% from 1 Jan 2026, 12% before. Do not hardcode a single rate.
+- Always run Python and pytest with .venv\Scripts\python.exe (Windows virtual environment).

@@ -1,0 +1,9 @@
+{
+  "supplier_name": "North Star",
+  "supplier_bin": "123456789031",
+  "document_number": "INV-003",
+  "document_date": "2026-07-22",
+  "subtotal": 750,
+  "vat_amount": 120,
+  "total": 870
+}
