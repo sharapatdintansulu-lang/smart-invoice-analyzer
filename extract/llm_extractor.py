@@ -17,15 +17,18 @@ _MIME_TYPES = {
     ".jpg": "image/jpeg",
     ".jpeg": "image/jpeg",
 }
-_MAX_ATTEMPTS = 3
-_RETRY_DELAY_SECONDS = 1
+_MAX_ATTEMPTS = 5
+_RETRY_DELAY_SECONDS = 2
 _EXTRACTION_PROMPT = """Extract the invoice or receipt into the supplied JSON schema.
 The source document may be in Russian, Kazakh, or English. Preserve names and
-item descriptions in the original language. Dates must use YYYY-MM-DD. Return
-numbers without spaces or currency symbols. Express VAT rate as a percent
-number (16 or 12). Represent discounts as line items with negative amounts.
-Use null for missing scalar fields and an empty array when there are no line
-items. Do not invent values."""
+item descriptions in the original language. In supplier_name and buyer_name,
+abbreviate "Товарищество с ограниченной ответственностью" as "ТОО" and
+"Индивидуальный предприниматель" as "ИП". Remove quotation marks from these
+names; for example, use ТОО ЯБЛОКО БЬЮТИ МАРКЕТ KZ. Dates must use YYYY-MM-DD.
+Return numbers without spaces or currency symbols. Express VAT rate as a
+percent number (16 or 12). Represent discounts as line items with negative
+amounts. Use null for missing scalar fields and an empty array when there are
+no line items. Do not invent values."""
 
 
 def extract(path: str | Path) -> Document:
@@ -57,13 +60,22 @@ def extract(path: str | Path) -> Document:
             )
             parsed = response.parsed
             if parsed is not None:
-                return Document.model_validate(parsed)
-            if response.text:
-                return Document.model_validate(json.loads(response.text))
-            raise ValueError("Gemini returned no structured document")
+                document = Document.model_validate(parsed)
+            elif response.text:
+                document = Document.model_validate(json.loads(response.text))
+            else:
+                raise ValueError("Gemini returned no structured document")
+
+            if (
+                document.subtotal is None
+                and document.total is not None
+                and document.vat_amount is not None
+            ):
+                document.subtotal = round(document.total - document.vat_amount, 2)
+            return document
         except errors.APIError as error:
-            if error.code != 429 or attempt == _MAX_ATTEMPTS - 1:
+            if error.code not in (429, 500, 503) or attempt == _MAX_ATTEMPTS - 1:
                 raise
-            time.sleep(_RETRY_DELAY_SECONDS)
+            time.sleep(_RETRY_DELAY_SECONDS * (2**attempt))
 
     raise RuntimeError("Gemini extraction did not complete")
