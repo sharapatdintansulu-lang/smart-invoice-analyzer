@@ -25,7 +25,14 @@ Users: accountants and sole proprietors in Kazakhstan who enter invoice data by 
 4. Run the tests: pytest
 
 ## Usage
-TODO: how to run extraction (Maira) and the Streamlit app (Malika).
+Start the Streamlit app from the repository root:
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+The app uses the invoice extractor when available. Until then, use a matching
+JSON file from `eval/gold/` or upload extracted JSON to preview and validate data.
 
 ## Data
 - data/documents/: 16 real electronic receipts (Magnum via Kaspi, Zolotoe Yabloko), our own purchases.
@@ -38,8 +45,8 @@ TODO: how to run extraction (Maira) and the Streamlit app (Malika).
 TODO: fill in after the LLM and baseline predictions are ready.
 
 ## Libraries and tools
-- pydantic, pytest
-- TODO: LLM API, Tesseract/pytesseract, Streamlit
+- pydantic, pytest, Streamlit
+- TODO: LLM API, Tesseract/pytesseract
 
 ## Team
 - Maira Shadissapar: extraction pipeline (LLM) and baseline
