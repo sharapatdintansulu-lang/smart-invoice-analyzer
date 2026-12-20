@@ -83,6 +83,12 @@ The evaluation compares predictions with the gold labels in `eval/gold/`.
 Predictions are saved by the extractor to `eval/predictions/llm/` and by the baseline
 to `eval/predictions/baseline/`.
 
+Run the LLM extraction batch (existing predictions are skipped):
+
+```bash
+python -m extract.run_extraction
+```
+
 ```bash
 python eval/run_eval.py
 ```
