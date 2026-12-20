@@ -1,4 +1,49 @@
-# smart-invoice-analyzer
+# Smart Invoice Analyzer
+
+Smart Invoice Analyzer reads photos and PDFs of receipts and invoices in Kazakh, Russian and English,
+extracts the key fields into structured JSON and checks them for errors.
+
+Users: accountants and sole proprietors in Kazakhstan who enter invoice data by hand.
+
+## What it does
+- Extraction: a multimodal LLM reads the document and returns supplier, BIN/IIN, document number,
+  date, line items, subtotal, VAT and total as JSON.
+- Validation: rules check that line items sum to the total, VAT matches the rate
+  (16% from 1 January 2026, 12% before), BIN/IIN check digit, duplicates and suspicious dates.
+- Evaluation: field-level precision/recall/F1 against hand-checked labels, comparison with an
+  OCR + regex baseline, detection rate of injected errors and false alarm rate.
+
+## Setup (from a clean machine)
+1. Install Python 3.12 and Git.
+2. Clone and install:
+   git clone https://github.com/sharapatdintansulu-lang/smart-invoice-analyzer.git
+   cd smart-invoice-analyzer
+   python -m venv .venv
+   source .venv/bin/activate        # Windows: .venv\Scripts\activate
+   pip install -r requirements.txt
+3. Copy .env.example to .env and put your LLM API key there. Never commit .env.
+4. Run the tests: pytest
+
+## Usage
+TODO: how to run extraction (Maira) and the Streamlit app (Malika).
+
+## Data
+- data/documents/: 16 real electronic receipts (Magnum via Kaspi, Zolotoe Yabloko), our own purchases.
+  They contain no personal data of buyers.
+- eval/gold/: correct answers (gold labels) for each document, see DECISIONS.md (9, 10).
+- TODO: synthetic documents (generator).
+
+## Results
+TODO: fill in after the LLM and baseline predictions are ready.
+
+## Libraries and tools
+- pydantic, pytest
+- TODO: LLM API, Tesseract/pytesseract, Streamlit
+
+## Team
+- Maira Shadissapar: extraction pipeline (LLM) and baseline
+- Tansulu Sharapatdin: validation rules, evaluation script, tests
+- Malika Muradova: dataset and labelling, user interface, README
 
 ## Evaluation
 
