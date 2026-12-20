@@ -3,3 +3,5 @@ pytest
 Pillow
 streamlit
 pypdfium2
+google-genai
+python-dotenv
