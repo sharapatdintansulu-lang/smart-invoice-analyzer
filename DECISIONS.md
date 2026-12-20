@@ -35,3 +35,9 @@ Cause: the gold files had no line_items, so check_total treated their sum as 0
 and compared it with the total. The rule written by the agent did not handle this case.
 Fix: check_total now skips the check only when line_items is empty; a regression test was added.
 After the fix the false alarm rate is 0/3 and 36 tests pass.
+
+## 8. Tests did not run on a clean machine
+In a fresh GitHub Codespace, `pip install -r requirements.txt` failed because the file was missing,
+and plain `pytest` failed with ModuleNotFoundError for `validate` and `eval`.
+The agent had always run tests with `python -m pytest`, which hides this problem.
+Fix: added requirements.txt and pytest.ini (pythonpath = .). Now tests run from a clean machine.
