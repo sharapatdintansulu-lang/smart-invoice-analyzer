@@ -1,0 +1,23 @@
+{
+  "supplier_name": "ТОО MAGNUM E-COMMERCE KAZAKHSTAN",
+  "supplier_bin": "210640039783",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "MGo_MGN-25847847",
+  "document_date": "2025-08-11",
+  "currency": "KZT",
+  "line_items": [
+    {"name": "Средство для мытья посуды Joy с ароматом зеленого чая 1,5 кг", "quantity": 1, "unit_price": 1239, "amount": 1239},
+    {"name": "Гель Effect чистящий для кухонных плит/духовок/казанов 500 мл", "quantity": 1, "unit_price": 777, "amount": 777},
+    {"name": "Мыло Protex Fresh антибактериальное 90 гр", "quantity": 3, "unit_price": 455, "amount": 1365},
+    {"name": "Губки для посуды Фрекен Бок Максима 5шт + 1 шт", "quantity": 1, "unit_price": 455, "amount": 455},
+    {"name": "Стиральный порошок Persil Color Deep Clean Plus автомат 3 кг", "quantity": 1, "unit_price": 2799, "amount": 2799},
+    {"name": "Бумага туалетная Карина Delicate Care 2-слойная 32 шт", "quantity": 1, "unit_price": 2499, "amount": 2499},
+    {"name": "Мыло жидкое Всё в Дом антибактериальное 500 мл", "quantity": 1, "unit_price": 459, "amount": 459},
+    {"name": "Салфетки Фрекен Бок универсальные 38 х 38 см 3 шт", "quantity": 1, "unit_price": 459, "amount": 459}
+  ],
+  "subtotal": 8975.00,
+  "vat_rate": 12,
+  "vat_amount": 1077.00,
+  "total": 10052
+}
