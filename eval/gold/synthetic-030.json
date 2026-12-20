@@ -1,0 +1,33 @@
+{
+  "supplier_name": "ТОО «Учебный поставщик 030»",
+  "supplier_bin": "473063709891",
+  "buyer_name": "ТОО «Учебный покупатель 030»",
+  "buyer_bin": "258859377428",
+  "document_number": "SYN-030",
+  "document_date": "2026-11-20",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "Чай травяной",
+      "quantity": 1.0,
+      "unit_price": 8150.0,
+      "amount": 8150.0
+    },
+    {
+      "name": "Керамическая кружка",
+      "quantity": 2.0,
+      "unit_price": 11300.0,
+      "amount": 22600.0
+    },
+    {
+      "name": "Блокнот в клетку",
+      "quantity": 3.0,
+      "unit_price": 450.0,
+      "amount": 1350.0
+    }
+  ],
+  "subtotal": 27672.41,
+  "vat_rate": 16.0,
+  "vat_amount": 4427.59,
+  "total": 32100.0
+}

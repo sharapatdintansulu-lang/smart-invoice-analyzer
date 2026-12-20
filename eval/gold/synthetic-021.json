@@ -1,0 +1,27 @@
+{
+  "supplier_name": "ТОО «Учебный поставщик 021»",
+  "supplier_bin": "213026430100",
+  "buyer_name": "ТОО «Учебный покупатель 021»",
+  "buyer_bin": "170413207397",
+  "document_number": "SYN-021",
+  "document_date": "2026-05-05",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "Чай травяной",
+      "quantity": 1.0,
+      "unit_price": 800.0,
+      "amount": 800.0
+    },
+    {
+      "name": "Керамическая кружка",
+      "quantity": 1.0,
+      "unit_price": 3400.0,
+      "amount": 3400.0
+    }
+  ],
+  "subtotal": 3620.69,
+  "vat_rate": 16.0,
+  "vat_amount": 579.31,
+  "total": 4200.0
+}

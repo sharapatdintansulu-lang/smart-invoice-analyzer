@@ -1,0 +1,39 @@
+{
+  "supplier_name": "Магазин «Учебная лавка 043»",
+  "supplier_bin": "385327783344",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "SYN-043",
+  "document_date": "2025-12-16",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "Чай травяной",
+      "quantity": 3.0,
+      "unit_price": 11150.0,
+      "amount": 33450.0
+    },
+    {
+      "name": "Керамическая кружка",
+      "quantity": 1.0,
+      "unit_price": 1200.0,
+      "amount": 1200.0
+    },
+    {
+      "name": "Блокнот в клетку",
+      "quantity": 3.0,
+      "unit_price": 3550.0,
+      "amount": 10650.0
+    },
+    {
+      "name": "Мёд цветочный",
+      "quantity": 1.0,
+      "unit_price": 9550.0,
+      "amount": 9550.0
+    }
+  ],
+  "subtotal": 48973.21,
+  "vat_rate": 12.0,
+  "vat_amount": 5876.79,
+  "total": 54850.0
+}

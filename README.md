@@ -31,7 +31,8 @@ TODO: how to run extraction (Maira) and the Streamlit app (Malika).
 - data/documents/: 16 real electronic receipts (Magnum via Kaspi, Zolotoe Yabloko), our own purchases.
   They contain no personal data of buyers.
 - eval/gold/: correct answers (gold labels) for each document, see DECISIONS.md (9, 10).
-- TODO: synthetic documents (generator).
+- Synthetic documents: run `python data/generate_synthetic.py` to generate 44
+  watermarked receipt and tax-invoice images and corresponding gold labels.
 
 ## Results
 TODO: fill in after the LLM and baseline predictions are ready.

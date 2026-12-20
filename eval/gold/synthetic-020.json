@@ -1,0 +1,27 @@
+{
+  "supplier_name": "Магазин «Учебная лавка 020»",
+  "supplier_bin": "242172127713",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "SYN-020",
+  "document_date": "2026-11-02",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "Чай травяной",
+      "quantity": 2.0,
+      "unit_price": 3750.0,
+      "amount": 7500.0
+    },
+    {
+      "name": "Керамическая кружка",
+      "quantity": 3.0,
+      "unit_price": 11150.0,
+      "amount": 33450.0
+    }
+  ],
+  "subtotal": null,
+  "vat_rate": null,
+  "vat_amount": null,
+  "total": 40950.0
+}

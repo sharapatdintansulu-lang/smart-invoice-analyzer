@@ -1,0 +1,39 @@
+{
+  "supplier_name": "ТОО «Учебный поставщик 013»",
+  "supplier_bin": "208552551895",
+  "buyer_name": "ТОО «Учебный покупатель 013»",
+  "buyer_bin": "947415470741",
+  "document_number": "SYN-013",
+  "document_date": "2026-10-21",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "Чай травяной",
+      "quantity": 3.0,
+      "unit_price": 8250.0,
+      "amount": 24750.0
+    },
+    {
+      "name": "Керамическая кружка",
+      "quantity": 2.0,
+      "unit_price": 5850.0,
+      "amount": 11700.0
+    },
+    {
+      "name": "Блокнот в клетку",
+      "quantity": 3.0,
+      "unit_price": 500.0,
+      "amount": 1500.0
+    },
+    {
+      "name": "Мёд цветочный",
+      "quantity": 1.0,
+      "unit_price": 10950.0,
+      "amount": 10950.0
+    }
+  ],
+  "subtotal": 42155.17,
+  "vat_rate": 16.0,
+  "vat_amount": 6744.83,
+  "total": 48900.0
+}

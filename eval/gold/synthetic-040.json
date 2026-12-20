@@ -1,0 +1,39 @@
+{
+  "supplier_name": "Магазин «Учебная лавка 040»",
+  "supplier_bin": "562411021277",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "SYN-040",
+  "document_date": "2026-07-15",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "Чай травяной",
+      "quantity": 2.0,
+      "unit_price": 6950.0,
+      "amount": 13900.0
+    },
+    {
+      "name": "Керамическая кружка",
+      "quantity": 1.0,
+      "unit_price": 4000.0,
+      "amount": 4000.0
+    },
+    {
+      "name": "Блокнот в клетку",
+      "quantity": 3.0,
+      "unit_price": 1800.0,
+      "amount": 5400.0
+    },
+    {
+      "name": "Мёд цветочный",
+      "quantity": 3.0,
+      "unit_price": 450.0,
+      "amount": 1350.0
+    }
+  ],
+  "subtotal": null,
+  "vat_rate": null,
+  "vat_amount": null,
+  "total": 24650.0
+}

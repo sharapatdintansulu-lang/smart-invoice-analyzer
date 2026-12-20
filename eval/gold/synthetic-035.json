@@ -1,0 +1,33 @@
+{
+  "supplier_name": "Магазин «Учебная лавка 035»",
+  "supplier_bin": "883784956364",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "SYN-035",
+  "document_date": "2026-01-01",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "Чай травяной",
+      "quantity": 1.0,
+      "unit_price": 2250.0,
+      "amount": 2250.0
+    },
+    {
+      "name": "Керамическая кружка",
+      "quantity": 2.0,
+      "unit_price": 3100.0,
+      "amount": 6200.0
+    },
+    {
+      "name": "Блокнот в клетку",
+      "quantity": 1.0,
+      "unit_price": 7550.0,
+      "amount": 7550.0
+    }
+  ],
+  "subtotal": 13793.1,
+  "vat_rate": 16.0,
+  "vat_amount": 2206.9,
+  "total": 16000.0
+}

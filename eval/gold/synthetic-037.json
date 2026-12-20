@@ -1,0 +1,39 @@
+{
+  "supplier_name": "Fictional Supply House 037",
+  "supplier_bin": "682766039453",
+  "buyer_name": "Fictional Buyer Company 037",
+  "buyer_bin": "733967428609",
+  "document_number": "SYN-037",
+  "document_date": "2025-06-20",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "Herbal tea",
+      "quantity": 1.0,
+      "unit_price": 6300.0,
+      "amount": 6300.0
+    },
+    {
+      "name": "Ceramic mug",
+      "quantity": 2.0,
+      "unit_price": 9700.0,
+      "amount": 19400.0
+    },
+    {
+      "name": "Grid notebook",
+      "quantity": 2.0,
+      "unit_price": 3850.0,
+      "amount": 7700.0
+    },
+    {
+      "name": "Flower honey",
+      "quantity": 2.0,
+      "unit_price": 4800.0,
+      "amount": 9600.0
+    }
+  ],
+  "subtotal": 38392.86,
+  "vat_rate": 12.0,
+  "vat_amount": 4607.14,
+  "total": 43000.0
+}
