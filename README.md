@@ -10,43 +10,67 @@ Users: accountants and sole proprietors in Kazakhstan who enter invoice data by 
   date, line items, subtotal, VAT and total as JSON.
 - Validation: rules check that line items sum to the total, VAT matches the rate
   (16% from 1 January 2026, 12% before), BIN/IIN check digit, duplicates and suspicious dates.
-- Evaluation: field-level precision/recall/F1 against hand-checked labels, comparison with an
+- Evaluation: field-level precision/recall/F1 against checked labels, comparison with an
   OCR + regex baseline, detection rate of injected errors and false alarm rate.
 
 ## Setup (from a clean machine)
 1. Install Python 3.12 and Git.
-2. Clone and install:
-   git clone https://github.com/sharapatdintansulu-lang/smart-invoice-analyzer.git
-   cd smart-invoice-analyzer
-   python -m venv .venv
-   source .venv/bin/activate        # Windows: .venv\Scripts\activate
-   pip install -r requirements.txt
-3. Copy .env.example to .env and put your LLM API key there. Never commit .env.
-4. Run the tests: pytest
+2. Clone the repository and install the dependencies:
+
+```bash
+git clone https://github.com/sharapatdintansulu-lang/smart-invoice-analyzer.git
+cd smart-invoice-analyzer
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+3. Copy `.env.example` to `.env` and put your LLM API key there. Never commit `.env`.
+4. Run the tests:
+
+```bash
+pytest
+```
 
 ## Usage
+
+### Web app
 Start the Streamlit app from the repository root:
 
 ```bash
 streamlit run app/streamlit_app.py
 ```
 
-The app uses the invoice extractor when available. Until then, use a matching
-JSON file from `eval/gold/` or upload extracted JSON to preview and validate data.
+Upload a receipt or invoice (PDF, PNG or JPG). The app shows a preview, the extracted fields,
+line items and validation errors, and lets you download the result as CSV.
+The app uses the LLM extractor when it is available. Until then, it can load the matching
+gold JSON from `eval/gold/` or an uploaded JSON file for a demo.
+
+### Extraction
+TODO (Maira): how to run the LLM extractor and the OCR + regex baseline.
 
 ## Data
-- data/documents/: 16 real electronic receipts (Magnum via Kaspi, Zolotoe Yabloko), our own purchases.
-  They contain no personal data of buyers.
-- eval/gold/: correct answers (gold labels) for each document, see DECISIONS.md (9, 10).
-- Synthetic documents: run `python data/generate_synthetic.py` to generate 44
-  watermarked receipt and tax-invoice images and corresponding gold labels.
+60 documents in total:
+- `data/documents/receipt-001.pdf` … `receipt-016.pdf`: 16 real electronic receipts
+  (Magnum via Kaspi, Zolotoe Yabloko), our own purchases. They contain no personal data of buyers.
+- `data/documents/synthetic-001.png` … `synthetic-044.png`: 44 synthetic receipts and tax invoices
+  (28 Russian, 8 Kazakh, 8 English) with fictional companies and a "ОБРАЗЕЦ / SAMPLE" watermark.
+  They can be regenerated with:
+
+```bash
+python data/generate_synthetic.py
+```
+
+- `eval/gold/`: correct answers (gold labels) for every document. See DECISIONS.md (9, 10, 12)
+  for how they were made.
 
 ## Results
 TODO: fill in after the LLM and baseline predictions are ready.
 
 ## Libraries and tools
-- pydantic, pytest, Streamlit
-- TODO: LLM API, Tesseract/pytesseract
+- pydantic, pytest
+- Streamlit, Pillow, pypdfium2
+- TODO (Maira): LLM API, Tesseract / pytesseract
 
 ## Team
 - Maira Shadissapar: extraction pipeline (LLM) and baseline
@@ -55,17 +79,19 @@ TODO: fill in after the LLM and baseline predictions are ready.
 
 ## Evaluation
 
-Run the evaluation against the bundled LLM predictions by default:
+The evaluation compares predictions with the gold labels in `eval/gold/`.
+Predictions are saved by the extractor to `eval/predictions/llm/` and by the baseline
+to `eval/predictions/baseline/`.
 
-```powershell
+```bash
 python eval/run_eval.py
 ```
 
-Compare multiple prediction folders by passing them after `--predictions`:
+Compare several prediction folders by passing them after `--predictions`:
 
-```powershell
+```bash
 python eval/run_eval.py --predictions eval/predictions/llm eval/predictions/baseline
 ```
 
 The script prints per-field metrics for each system, followed by a comparison
-of overall precision, recall, and F1.
+of overall precision, recall and F1.
