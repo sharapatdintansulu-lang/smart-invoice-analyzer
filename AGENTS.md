@@ -8,4 +8,4 @@
 - Do not add a library without explaining why.
 - After each change, run the tests (pytest) and report the result.
 - VAT in Kazakhstan: 16% from 1 Jan 2026, 12% before. Do not hardcode a single rate.
-- Always run Python and pytest with .venv\Scripts\python.exe (Windows virtual environment).
+- Run Python and pytest from the project virtual environment if it exists: .venv\Scripts\python.exe on Windows, .venv/bin/python on Mac/Linux. In GitHub Codespaces use plain python and pytest.
