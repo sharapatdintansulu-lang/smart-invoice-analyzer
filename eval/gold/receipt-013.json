@@ -1,0 +1,75 @@
+{
+  "supplier_name": "ТОО MAGNUM E-COMMERCE KAZAKHSTAN",
+  "supplier_bin": "210640039783",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "MGo_MGN-28640602",
+  "document_date": "2025-10-19",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "Паприка Kotanyi молотая красный сладкий перец 25 гр",
+      "quantity": 1,
+      "unit_price": 529,
+      "amount": 529
+    },
+    {
+      "name": "Морковь отборная Казахстан",
+      "quantity": 0.906,
+      "unit_price": 199,
+      "amount": 180
+    },
+    {
+      "name": "Лук репчатый Казахстан",
+      "quantity": 1,
+      "unit_price": 146,
+      "amount": 146
+    },
+    {
+      "name": "Бумага туалетная Familia Comfort 2 слоя 32 шт",
+      "quantity": 1,
+      "unit_price": 3099,
+      "amount": 3099
+    },
+    {
+      "name": "Чай черный Bayce Classic 25+5 пакетиков",
+      "quantity": 1,
+      "unit_price": 335,
+      "amount": 335
+    },
+    {
+      "name": "Картофель фермерский Казахстан",
+      "quantity": 1.838,
+      "unit_price": 199,
+      "amount": 365
+    },
+    {
+      "name": "Масло Шедевр 1 л подсолнечное",
+      "quantity": 1,
+      "unit_price": 879,
+      "amount": 879
+    },
+    {
+      "name": "Соус Astoria Сырный для спагетти и гарниров 233 гр",
+      "quantity": 1,
+      "unit_price": 595,
+      "amount": 595
+    },
+    {
+      "name": "Пакеты для мусора Паклан 60 литров 60 х 72 см 20 шт",
+      "quantity": 1,
+      "unit_price": 879,
+      "amount": 879
+    },
+    {
+      "name": "Сахар",
+      "quantity": 0.992,
+      "unit_price": 459,
+      "amount": 455
+    }
+  ],
+  "subtotal": 6662.49,
+  "vat_rate": 12,
+  "vat_amount": 799.51,
+  "total": 7462
+}

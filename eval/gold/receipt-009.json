@@ -1,0 +1,51 @@
+{
+  "supplier_name": "ТОО ЯБЛОКО БЬЮТИ МАРКЕТ KZ",
+  "supplier_bin": "210540005587",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "2639562",
+  "document_date": "2026-03-28",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "Telescopic",
+      "quantity": 1,
+      "unit_price": 3731,
+      "amount": 3731
+    },
+    {
+      "name": "Wonder Match",
+      "quantity": 1,
+      "unit_price": 3081,
+      "amount": 3081
+    },
+    {
+      "name": "facemed+ hyaluronic",
+      "quantity": 1,
+      "unit_price": 1892,
+      "amount": 1892
+    },
+    {
+      "name": "Smoky Eyes: панорамный объем",
+      "quantity": 1,
+      "unit_price": 1517,
+      "amount": 1517
+    },
+    {
+      "name": "Aqua gel hyaluron complex",
+      "quantity": 1,
+      "unit_price": 1046,
+      "amount": 1046
+    },
+    {
+      "name": "Золотое Яблоко Алматы - Курьер",
+      "quantity": 1,
+      "unit_price": 0,
+      "amount": 0
+    }
+  ],
+  "subtotal": 9712.92,
+  "vat_rate": 16,
+  "vat_amount": 1554.08,
+  "total": 11267
+}

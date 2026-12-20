@@ -1,0 +1,99 @@
+{
+  "supplier_name": "ТОО ЯБЛОКО БЬЮТИ МАРКЕТ KZ",
+  "supplier_bin": "210540005587",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "3502864",
+  "document_date": "2026-10-11",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "shea butter and pistachio",
+      "quantity": 1,
+      "unit_price": 1885,
+      "amount": 1885
+    },
+    {
+      "name": "Elixir",
+      "quantity": 1,
+      "unit_price": 2784,
+      "amount": 2784
+    },
+    {
+      "name": "BROW ARCADE SLIM",
+      "quantity": 1,
+      "unit_price": 1804,
+      "amount": 1804
+    },
+    {
+      "name": "CUTIES",
+      "quantity": 1,
+      "unit_price": 1870,
+      "amount": 1870
+    },
+    {
+      "name": "Active complex",
+      "quantity": 1,
+      "unit_price": 1783,
+      "amount": 1783
+    },
+    {
+      "name": "facemed+ hyaluronic",
+      "quantity": 1,
+      "unit_price": 1869,
+      "amount": 1869
+    },
+    {
+      "name": "Jolies lèvres",
+      "quantity": 1,
+      "unit_price": 1127,
+      "amount": 1127
+    },
+    {
+      "name": "EXTREME FIX 24h",
+      "quantity": 1,
+      "unit_price": 1183,
+      "amount": 1183
+    },
+    {
+      "name": "Lipliner",
+      "quantity": 1,
+      "unit_price": 1143,
+      "amount": 1143
+    },
+    {
+      "name": "VISIBLE DIFFERENCE MASK SHEET COLLAGEN",
+      "quantity": 1,
+      "unit_price": 187,
+      "amount": 187
+    },
+    {
+      "name": "VISIBLE DIFFERENCE MASK SHEET CUCUMBER",
+      "quantity": 1,
+      "unit_price": 190,
+      "amount": 190
+    },
+    {
+      "name": "VISIBLE DIFFERENCE MASK SHEET POMEGRANATE",
+      "quantity": 1,
+      "unit_price": 190,
+      "amount": 190
+    },
+    {
+      "name": "Золотое Яблоко Алматы - Курьер",
+      "quantity": 1,
+      "unit_price": 0,
+      "amount": 0
+    },
+    {
+      "name": "Скидка: Reward points",
+      "quantity": 1,
+      "unit_price": -69,
+      "amount": -69
+    }
+  ],
+  "subtotal": 13737.03,
+  "vat_rate": 16,
+  "vat_amount": 2208.97,
+  "total": 15946
+}

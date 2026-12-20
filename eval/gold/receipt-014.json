@@ -1,0 +1,99 @@
+{
+  "supplier_name": "ТОО MAGNUM E-COMMERCE KAZAKHSTAN",
+  "supplier_bin": "210640039783",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "MGo_MGN-33038439",
+  "document_date": "2026-01-20",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "Салфетки Фрекен Бок универсальные 30 х 38 см 3 шт",
+      "quantity": 1,
+      "unit_price": 479,
+      "amount": 479
+    },
+    {
+      "name": "GTIN                                                            4823071624885 Семечки Джинн солнечный великан соленые 100 гр",
+      "quantity": 1,
+      "unit_price": 499,
+      "amount": 499
+    },
+    {
+      "name": "GTIN                                                            4630007401201 Средство Domestos свежесть атлантики 750 мл",
+      "quantity": 1,
+      "unit_price": 1545,
+      "amount": 1545
+    },
+    {
+      "name": "GTIN                                                            8683130029039 Напиток Piala Ice Tea манго/ананас черный 1 л",
+      "quantity": 1,
+      "unit_price": 349,
+      "amount": 349
+    },
+    {
+      "name": "GTIN                                                            4870002329470 Соль Аралтуз йодированная помол №1 1 кг",
+      "quantity": 2,
+      "unit_price": 115,
+      "amount": 230
+    },
+    {
+      "name": "GTIN                                                            4870001130015 Лук репчатый Казахстан",
+      "quantity": 0.95,
+      "unit_price": 129,
+      "amount": 122
+    },
+    {
+      "name": "GTIN                                                                  2111733 Средство для кухни Grass антижир 600 мл",
+      "quantity": 1,
+      "unit_price": 1829,
+      "amount": 1829
+    },
+    {
+      "name": "GTIN                                                            4630097267558 Морковь отборная Казахстан",
+      "quantity": 0.982,
+      "unit_price": 233,
+      "amount": 228
+    },
+    {
+      "name": "GTIN                                                                  2152495 Зубная паста Splat Professional Длительная свежесть 100 мл",
+      "quantity": 1,
+      "unit_price": 1379,
+      "amount": 1379
+    },
+    {
+      "name": "GTIN                                                            4603014025890 Огурцы Миринда тепличные Казахстан",
+      "quantity": 0.462,
+      "unit_price": 2298,
+      "amount": 1061
+    },
+    {
+      "name": "GTIN                                                                  2111946 Универсальный порошок Mr. Proper с отбеливателем 400 гр",
+      "quantity": 1,
+      "unit_price": 1149,
+      "amount": 1149
+    },
+    {
+      "name": "GTIN                                                            5413149031685 Сухарики Flint краб 100 гр",
+      "quantity": 1,
+      "unit_price": 265,
+      "amount": 265
+    },
+    {
+      "name": "GTIN                                                            4870209744595 Пакеты Paclan для мусора 30 л 50 х 60 см 20 шт",
+      "quantity": 1,
+      "unit_price": 559,
+      "amount": 559
+    },
+    {
+      "name": "GTIN                                                            4014100002839 Картофель фермерский Казахстан",
+      "quantity": 1.89,
+      "unit_price": 259,
+      "amount": 489
+    }
+  ],
+  "subtotal": 8778.45,
+  "vat_rate": 16,
+  "vat_amount": 1404.55,
+  "total": 10183
+}

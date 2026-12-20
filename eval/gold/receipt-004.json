@@ -1,0 +1,111 @@
+{
+  "supplier_name": "ТОО ЯБЛОКО БЬЮТИ МАРКЕТ KZ",
+  "supplier_bin": "210540005587",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "1114531",
+  "document_date": "2025-03-25",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "BROW ARCADE SLIM",
+      "quantity": 1,
+      "unit_price": 2722,
+      "amount": 2722
+    },
+    {
+      "name": "Gelee moussante physiopure",
+      "quantity": 1,
+      "unit_price": 4562,
+      "amount": 4562
+    },
+    {
+      "name": "Lash Cocoon",
+      "quantity": 2,
+      "unit_price": 5355,
+      "amount": 10710
+    },
+    {
+      "name": "Cocnut",
+      "quantity": 1,
+      "unit_price": 251,
+      "amount": 251
+    },
+    {
+      "name": "Hyaluronic Acid",
+      "quantity": 1,
+      "unit_price": 249,
+      "amount": 249
+    },
+    {
+      "name": "Enchanted Skin",
+      "quantity": 1,
+      "unit_price": 10805,
+      "amount": 10805
+    },
+    {
+      "name": "sea salt & coco",
+      "quantity": 1,
+      "unit_price": 2369,
+      "amount": 2369
+    },
+    {
+      "name": "Citrus Blossom&Cherry",
+      "quantity": 1,
+      "unit_price": 554,
+      "amount": 554
+    },
+    {
+      "name": "Золотое Яблоко Алматы - Курьер",
+      "quantity": 1,
+      "unit_price": 0,
+      "amount": 0
+    },
+    {
+      "name": "Скидка: BROW ARCADE SLIM",
+      "quantity": 1,
+      "unit_price": -272,
+      "amount": -272
+    },
+    {
+      "name": "Скидка: Gelee moussante physiopure",
+      "quantity": 1,
+      "unit_price": -456,
+      "amount": -456
+    },
+    {
+      "name": "Скидка: Lash Cocoon",
+      "quantity": 1,
+      "unit_price": -1072,
+      "amount": -1072
+    },
+    {
+      "name": "Скидка: Cocnut",
+      "quantity": 1,
+      "unit_price": -25,
+      "amount": -25
+    },
+    {
+      "name": "Скидка: Hyaluronic Acid",
+      "quantity": 1,
+      "unit_price": -24,
+      "amount": -24
+    },
+    {
+      "name": "Скидка: sea salt & coco",
+      "quantity": 1,
+      "unit_price": -237,
+      "amount": -237
+    },
+    {
+      "name": "Скидка: Citrus Blossom&Cherry",
+      "quantity": 1,
+      "unit_price": -56,
+      "amount": -56
+    }
+  ],
+  "subtotal": 26857.14,
+  "vat_rate": 12,
+  "vat_amount": 3222.86,
+  "total": 30080
+}

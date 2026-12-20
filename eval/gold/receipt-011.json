@@ -1,0 +1,111 @@
+{
+  "supplier_name": "ТОО ЯБЛОКО БЬЮТИ МАРКЕТ KZ",
+  "supplier_bin": "210540005587",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "332142",
+  "document_date": "2024-03-02",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "brow fix gel",
+      "quantity": 1,
+      "unit_price": 3393,
+      "amount": 3393
+    },
+    {
+      "name": "hydrating cleanser",
+      "quantity": 1,
+      "unit_price": 4455,
+      "amount": 4455
+    },
+    {
+      "name": "Telescopic",
+      "quantity": 1,
+      "unit_price": 4241,
+      "amount": 4241
+    },
+    {
+      "name": "Longlasting lip pencil",
+      "quantity": 1,
+      "unit_price": 2887,
+      "amount": 2887
+    },
+    {
+      "name": "Prime Expert Anti red",
+      "quantity": 1,
+      "unit_price": 1578,
+      "amount": 1578
+    },
+    {
+      "name": "Overnight Cream",
+      "quantity": 1,
+      "unit_price": 1751,
+      "amount": 1751
+    },
+    {
+      "name": "PURE WHITE",
+      "quantity": 1,
+      "unit_price": 1375,
+      "amount": 1375
+    },
+    {
+      "name": "EXPERTA",
+      "quantity": 1,
+      "unit_price": 982,
+      "amount": 982
+    },
+    {
+      "name": "Золотое яблоко - Курьер",
+      "quantity": 1,
+      "unit_price": 0,
+      "amount": 0
+    },
+    {
+      "name": "Скидка: brow fix gel",
+      "quantity": 1,
+      "unit_price": -679,
+      "amount": -679
+    },
+    {
+      "name": "Скидка: hydrating cleanser",
+      "quantity": 1,
+      "unit_price": -891,
+      "amount": -891
+    },
+    {
+      "name": "Скидка: Telescopic",
+      "quantity": 1,
+      "unit_price": -849,
+      "amount": -849
+    },
+    {
+      "name": "Скидка: Longlasting lip pencil",
+      "quantity": 1,
+      "unit_price": -578,
+      "amount": -578
+    },
+    {
+      "name": "Скидка: Prime Expert Anti red",
+      "quantity": 1,
+      "unit_price": -316,
+      "amount": -316
+    },
+    {
+      "name": "Скидка: Overnight Cream",
+      "quantity": 1,
+      "unit_price": -351,
+      "amount": -351
+    },
+    {
+      "name": "Скидка: EXPERTA",
+      "quantity": 1,
+      "unit_price": -197,
+      "amount": -197
+    }
+  ],
+  "subtotal": 15000.89,
+  "vat_rate": 12,
+  "vat_amount": 1800.11,
+  "total": 16801
+}
