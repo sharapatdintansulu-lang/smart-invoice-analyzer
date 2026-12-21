@@ -65,3 +65,33 @@ Copilot chat failed with "unknown error" until Copilot Free was activated for th
 and then with "model not available" until the codespace was restarted.
 The PDF preview in the Streamlit app was blocked by Chrome; the agent changed it to render
 the first page as an image with pypdfium2.
+
+## 13. Gemini API as the extraction model
+We use the Google Gemini API (google-genai) with structured JSON output matching the Document model.
+The API key and model name are read from .env, which is not committed. The model name is configurable,
+so changing the model did not require code changes.
+
+## 14. Free tier limits decided the model
+gemini-3.8-flash allows only 20 requests per day on the free tier; we hit the limit after 5 documents.
+gemini-3.5-flash-lite allows 500 requests per day, so all 60 documents were processed with it.
+We deleted the 5 earlier predictions so that every document is evaluated with the same model.
+A lite model is weaker, so results may be lower than with a full Flash model.
+
+## 15. Retries and server errors
+Gemini often returned 503 UNAVAILABLE at night. The extractor retries 429, 500 and 503 up to 5 times
+with exponential backoff. Some listed models returned 404 (no longer available to new users).
+
+## 16. Environment variable overrode .env (our mistake)
+After testing in the terminal with `source .env`, the old LLM_MODEL stayed in the shell.
+python-dotenv does not override existing variables, so the script used the wrong model.
+Fix: `unset LLM_MODEL LLM_API_KEY` or open a new terminal.
+
+## 17. Post-processing of extracted data
+The first live test showed two problems: subtotal was missing (VAT is included in the total on
+Kazakh receipts) and the legal form was written in full. The extractor now computes
+subtotal = total - vat_amount when missing, and the prompt asks to shorten legal forms to ТОО / ИП.
+
+## 18. Test fixtures separated from real data (done by Maira)
+Real predictions and gold labels were mixed with example files used by tests. Close to the deadline,
+Maira moved the examples to tests/fixtures/ and added --gold and --pattern to run_eval.py, so real and
+synthetic documents are evaluated separately.
