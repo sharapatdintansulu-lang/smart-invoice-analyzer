@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from app.helpers import document_to_csv, document_to_tables
+from app.helpers import document_to_csv, document_to_tables, extract_uploaded_file
 from validate.models import Document
 from validate.rules import validate_document
 
@@ -77,7 +77,12 @@ def main() -> None:
     if source == "Extract from document":
         if st.button("Extract document"):
             try:
-                extracted = extract(file_bytes)
+                with st.spinner("Extracting document..."):
+                    extracted = extract_uploaded_file(
+                        file_bytes,
+                        uploaded_file.name,
+                        extract,
+                    )
                 if isinstance(extracted, Document):
                     document = extracted
                 elif isinstance(extracted, dict):

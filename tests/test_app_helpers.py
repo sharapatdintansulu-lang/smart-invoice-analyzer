@@ -1,9 +1,49 @@
 import csv
 from datetime import date
 from io import StringIO
+from pathlib import Path
 
-from app.helpers import document_to_csv, document_to_tables
+import pytest
+
+from app.helpers import (
+    document_to_csv,
+    document_to_tables,
+    extract_uploaded_file,
+)
 from validate.models import Document, LineItem
+
+
+@pytest.mark.parametrize("suffix", [".pdf", ".png", ".jpg"])
+def test_extract_uploaded_file_preserves_suffix_and_cleans_up(suffix):
+    file_bytes = b"uploaded document"
+    temporary_paths = []
+
+    def extractor(path):
+        temporary_path = Path(path)
+        temporary_paths.append(temporary_path)
+        assert temporary_path.suffix == suffix
+        assert temporary_path.read_bytes() == file_bytes
+        return "extracted"
+
+    result = extract_uploaded_file(file_bytes, f"invoice{suffix}", extractor)
+
+    assert result == "extracted"
+    assert len(temporary_paths) == 1
+    assert not temporary_paths[0].exists()
+
+
+def test_extract_uploaded_file_cleans_up_when_extractor_fails():
+    temporary_paths = []
+
+    def extractor(path):
+        temporary_paths.append(Path(path))
+        raise RuntimeError("extraction failed")
+
+    with pytest.raises(RuntimeError, match="extraction failed"):
+        extract_uploaded_file(b"document", "invoice.pdf", extractor)
+
+    assert len(temporary_paths) == 1
+    assert not temporary_paths[0].exists()
 
 
 def test_document_to_tables_includes_requested_fields_and_line_items():

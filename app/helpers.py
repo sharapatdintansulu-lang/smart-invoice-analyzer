@@ -1,9 +1,33 @@
 """Formatting helpers for the Streamlit invoice app."""
 
 import csv
+import tempfile
 from io import StringIO
+from pathlib import Path
+from typing import Callable, TypeVar
 
 from validate.models import Document
+
+T = TypeVar("T")
+
+
+def extract_uploaded_file(
+    file_bytes: bytes,
+    filename: str,
+    extractor: Callable[[str], T],
+) -> T:
+    """Run an extractor on uploaded bytes saved to a temporary file."""
+    with tempfile.NamedTemporaryFile(
+        suffix=Path(filename).suffix,
+        delete=False,
+    ) as temporary_file:
+        temporary_path = Path(temporary_file.name)
+        temporary_file.write(file_bytes)
+
+    try:
+        return extractor(str(temporary_path))
+    finally:
+        temporary_path.unlink(missing_ok=True)
 
 
 def document_to_tables(
