@@ -47,8 +47,15 @@ The app uses the LLM extractor when it is available. Until then, it can load the
 gold JSON from `eval/gold/` or an uploaded JSON file for a demo.
 
 ### Extraction
-TODO (Maira): how to run the LLM extractor and the OCR + regex baseline.
+Put your Gemini API key into `.env` (see `.env.example`):
 
+    LLM_API_KEY=your_key
+    LLM_MODEL=gemini-3.5-flash-lite
+
+Extract all documents in `data/documents/` into `eval/predictions/llm/`
+(already processed files are skipped, so the run can be restarted):
+
+    python -m extract.run_extraction
 ## Data
 60 documents in total:
 - `data/documents/receipt-001.pdf` … `receipt-016.pdf`: 16 real electronic receipts
@@ -80,11 +87,11 @@ Extraction model: gemini-3.5-flash-lite (Gemini API free tier). All 60 documents
 - The OCR + regex baseline was planned but not completed in time.
 - Limitations: gold labels for real receipts were made with AI help and checked by hand;
   the injected-error check uses only a small example set.
-  
+
 ## Libraries and tools
 - pydantic, pytest
 - Streamlit, Pillow, pypdfium2
-- TODO (Maira): LLM API, Tesseract / pytesseract
+- Google Gemini API (google-genai), python-dotenv
 
 ## Team
 - Maira Shadissapar: extraction pipeline (LLM) and baseline
