@@ -95,3 +95,9 @@ subtotal = total - vat_amount when missing, and the prompt asks to shorten legal
 Real predictions and gold labels were mixed with example files used by tests. Close to the deadline,
 Maira moved the examples to tests/fixtures/ and added --gold and --pattern to run_eval.py, so real and
 synthetic documents are evaluated separately.
+
+## 19. Integration bug found before the demo
+The Streamlit app called extract(file_bytes), but extract() expects a file path.
+The two parts were written separately and never run together. We found it when running the app
+end to end before recording the demo. Fix: the app saves the upload to a temporary file and
+passes its path; the temporary file is deleted afterwards.
