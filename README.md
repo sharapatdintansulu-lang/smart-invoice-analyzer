@@ -65,8 +65,22 @@ python data/generate_synthetic.py
   for how they were made.
 
 ## Results
-TODO: fill in after the LLM and baseline predictions are ready.
+Extraction model: gemini-3.5-flash-lite (Gemini API free tier). All 60 documents were processed with the same model.
 
+| Documents | Precision | Recall | F1 | False alarms of rules on correct documents |
+|---|---|---|---|---|
+| Real receipts (16) | 0.990 | 0.884 | 0.934 | 3 / 16 |
+| Synthetic receipts and invoices (44) | 0.875 | 0.878 | 0.876 | 0 / 44 |
+
+- On real receipts, supplier, BIN, document number, date and total are extracted correctly in all 16 documents.
+  All errors are in VAT and subtotal: when VAT is printed only per line item (Magnum receipts),
+  the model often leaves the total VAT empty, and subtotal cannot be computed.
+- Real receipts are electronic PDFs with a text layer; synthetic documents are images, which is harder.
+- The 3 false alarms are caused by VAT printed before reward points or gift cards (see DECISIONS.md, 10).
+- The OCR + regex baseline was planned but not completed in time.
+- Limitations: gold labels for real receipts were made with AI help and checked by hand;
+  the injected-error check uses only a small example set.
+  
 ## Libraries and tools
 - pydantic, pytest
 - Streamlit, Pillow, pypdfium2
