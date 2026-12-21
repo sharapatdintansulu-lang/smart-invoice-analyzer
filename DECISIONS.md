@@ -100,4 +100,4 @@ synthetic documents are evaluated separately.
 The Streamlit app called extract(file_bytes), but extract() expects a file path.
 The two parts were written separately and never run together. We found it when running the app
 end to end before recording the demo. Fix: the app saves the upload to a temporary file and
-passes its path; the temporary file is deleted afterwards.
+passes its path; the temporary file is deleted afterwards. 
