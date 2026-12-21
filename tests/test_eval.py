@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from eval import run_eval
 from eval.run_eval import (
     calculate_metrics,
     evaluate_gold_false_alarms,
@@ -18,6 +19,8 @@ from eval.run_eval import (
     values_equal,
 )
 from validate.models import Document
+
+FIXTURES_DIR = Path(__file__).resolve().parent / "fixtures"
 
 
 def test_is_present_treats_empty_strings_as_missing():
@@ -75,23 +78,33 @@ def test_load_document_pairs_loads_matching_names(tmp_path):
     gold_dir.mkdir()
     prediction_dir.mkdir()
     (gold_dir / "one.json").write_text('{"supplier_name": "Acme"}', encoding="utf-8")
+    (gold_dir / "two.json").write_text('{"supplier_name": "Other"}', encoding="utf-8")
     (prediction_dir / "one.json").write_text(
         '{"supplier_name": "Acme"}', encoding="utf-8"
     )
 
-    gold, predictions = load_document_pairs(gold_dir, prediction_dir)
+    gold, predictions = load_document_pairs(
+        gold_dir, prediction_dir, pattern="one.json"
+    )
 
     assert gold == [Document(supplier_name="Acme")]
     assert predictions == gold
 
 
-def test_load_document_pairs_reports_missing_prediction(tmp_path):
+def test_load_document_pairs_warns_and_uses_empty_missing_prediction(
+    tmp_path, capsys
+):
     gold_dir = tmp_path / "gold"
     gold_dir.mkdir()
-    (gold_dir / "one.json").write_text("{}", encoding="utf-8")
+    (gold_dir / "one.json").write_text(
+        '{"supplier_name": "Acme"}', encoding="utf-8"
+    )
 
-    with pytest.raises(FileNotFoundError, match="Missing prediction"):
-        load_document_pairs(gold_dir, tmp_path / "predictions")
+    gold, predictions = load_document_pairs(gold_dir, tmp_path / "predictions")
+
+    assert gold == [Document(supplier_name="Acme")]
+    assert predictions == [Document()]
+    assert "Warning: Missing prediction file" in capsys.readouterr().err
 
 
 def test_evaluate_injected_file_maps_expected_rule_names_to_validation_errors(tmp_path):
@@ -153,6 +166,22 @@ def test_evaluate_gold_false_alarms_counts_documents_and_lists_rules(tmp_path):
     assert false_alarms == {"missing-date.json": ["check_date"]}
 
 
+def test_evaluate_gold_false_alarms_respects_pattern(tmp_path):
+    (tmp_path / "receipt-001.json").write_text(
+        json.dumps({"document_date": date.today().isoformat()}),
+        encoding="utf-8",
+    )
+    (tmp_path / "synthetic-001.json").write_text("{}", encoding="utf-8")
+
+    false_alarm_count, document_count, false_alarms = evaluate_gold_false_alarms(
+        tmp_path, pattern="receipt-*.json"
+    )
+
+    assert false_alarm_count == 0
+    assert document_count == 1
+    assert false_alarms == {}
+
+
 def test_format_metrics_table_includes_field_and_overall_rows():
     metrics = calculate_metrics(
         [Document(supplier_name="Acme")],
@@ -183,13 +212,15 @@ def test_format_comparison_table_includes_systems_and_overall_rates():
 
 
 def test_main_evaluates_multiple_prediction_folders(capsys):
-    eval_dir = Path(__file__).resolve().parents[1] / "eval"
-
     main(
         [
+            "--gold",
+            str(FIXTURES_DIR / "gold"),
             "--predictions",
-            str(eval_dir / "predictions" / "llm"),
-            str(eval_dir / "predictions" / "baseline"),
+            str(FIXTURES_DIR / "predictions" / "llm"),
+            str(FIXTURES_DIR / "predictions" / "baseline"),
+            "--pattern",
+            "invoice-*.json",
         ]
     )
 
@@ -201,7 +232,9 @@ def test_main_evaluates_multiple_prediction_folders(capsys):
     assert "Gold validation false alarms:" in output
 
 
-def test_main_defaults_to_llm_predictions(capsys):
+def test_main_defaults_to_llm_predictions(monkeypatch, capsys):
+    monkeypatch.setattr(run_eval, "EVAL_DIR", FIXTURES_DIR)
+
     main([])
 
     output = capsys.readouterr().out

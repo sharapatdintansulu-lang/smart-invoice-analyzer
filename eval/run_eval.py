@@ -9,6 +9,8 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+EVAL_DIR = ROOT / "eval"
+INJECTED_DIR = ROOT / "tests" / "fixtures" / "injected"
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -105,19 +107,30 @@ def _add_rates(counts: dict[str, int]) -> dict[str, int | float]:
 def load_document_pairs(
     gold_dir: Path,
     prediction_dir: Path,
+    pattern: str = "*.json",
 ) -> tuple[list[Document], list[Document]]:
     """Load matching gold and prediction JSON files by filename."""
-    gold_paths = sorted(gold_dir.glob("*.json"))
+    gold_paths = sorted(gold_dir.glob(pattern))
     if not gold_paths:
-        raise FileNotFoundError(f"No gold JSON files found in {gold_dir}")
+        raise FileNotFoundError(
+            f"No gold JSON files matching {pattern!r} found in {gold_dir}"
+        )
 
     gold_documents = []
     predictions = []
     for gold_path in gold_paths:
+        gold_documents.append(
+            Document.model_validate_json(gold_path.read_text(encoding="utf-8"))
+        )
         prediction_path = prediction_dir / gold_path.name
         if not prediction_path.is_file():
-            raise FileNotFoundError(f"Missing prediction file: {prediction_path}")
-        gold_documents.append(Document.model_validate_json(gold_path.read_text(encoding="utf-8")))
+            print(
+                f"Warning: Missing prediction file: {prediction_path}; "
+                "counting it as empty.",
+                file=sys.stderr,
+            )
+            predictions.append(Document())
+            continue
         predictions.append(
             Document.model_validate_json(prediction_path.read_text(encoding="utf-8"))
         )
@@ -157,11 +170,14 @@ def evaluate_injected_directory(injected_dir: Path) -> tuple[int, int]:
 
 def evaluate_gold_false_alarms(
     gold_dir: Path,
+    pattern: str = "*.json",
 ) -> tuple[int, int, dict[str, list[str]]]:
     """Return false-alarm count, document count, and fired rules by filename."""
-    paths = sorted(gold_dir.glob("*.json"))
+    paths = sorted(gold_dir.glob(pattern))
     if not paths:
-        raise FileNotFoundError(f"No gold JSON files found in {gold_dir}")
+        raise FileNotFoundError(
+            f"No gold JSON files matching {pattern!r} found in {gold_dir}"
+        )
 
     previous_documents = []
     false_alarms = {}
@@ -237,8 +253,21 @@ def format_comparison_table(
 
 def main(argv: list[str] | None = None) -> None:
     """Run extraction and injected-error evaluations using repository datasets."""
-    eval_dir = Path(__file__).resolve().parent
+    eval_dir = EVAL_DIR
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--gold",
+        type=Path,
+        default=eval_dir / "gold",
+        metavar="FOLDER",
+        help="folder containing gold JSON files",
+    )
+    parser.add_argument(
+        "--pattern",
+        default="*.json",
+        metavar="GLOB",
+        help="glob pattern selecting gold JSON files",
+    )
     parser.add_argument(
         "--predictions",
         nargs="+",
@@ -249,10 +278,11 @@ def main(argv: list[str] | None = None) -> None:
     )
     args = parser.parse_args(argv)
 
-    gold_dir = eval_dir / "gold"
     system_metrics = {}
     for prediction_dir in args.predictions:
-        gold, predictions = load_document_pairs(gold_dir, prediction_dir)
+        gold, predictions = load_document_pairs(
+            args.gold, prediction_dir, args.pattern
+        )
         metrics = calculate_metrics(gold, predictions)
         system_name = prediction_dir.name
         system_metrics[system_name] = metrics
@@ -262,12 +292,12 @@ def main(argv: list[str] | None = None) -> None:
     print("\nSystem comparison")
     print(format_comparison_table(system_metrics))
 
-    detected, expected = evaluate_injected_directory(eval_dir / "injected")
+    detected, expected = evaluate_injected_directory(INJECTED_DIR)
     share = detected / expected if expected else 0.0
     print(f"\nInjected errors detected: {detected}/{expected} ({share:.1%})")
 
     false_alarm_count, document_count, false_alarms = evaluate_gold_false_alarms(
-        gold_dir
+        args.gold, args.pattern
     )
     false_alarm_rate = false_alarm_count / document_count
     print(
