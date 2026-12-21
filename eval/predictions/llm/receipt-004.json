@@ -1,0 +1,111 @@
+{
+  "supplier_name": "ТОО ЯБЛОКО БЬЮТИ МАРКЕТ KZ",
+  "supplier_bin": "210540005587",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "1114531",
+  "document_date": "2025-03-25",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "BROW ARCADE SLIM",
+      "quantity": 1.0,
+      "unit_price": 2722.0,
+      "amount": 2722.0
+    },
+    {
+      "name": "Gelee moussante physiopure",
+      "quantity": 1.0,
+      "unit_price": 4562.0,
+      "amount": 4562.0
+    },
+    {
+      "name": "Lash Cocoon",
+      "quantity": 2.0,
+      "unit_price": 5355.0,
+      "amount": 10710.0
+    },
+    {
+      "name": "Cocnut",
+      "quantity": 1.0,
+      "unit_price": 251.0,
+      "amount": 251.0
+    },
+    {
+      "name": "Hyaluronic Acid",
+      "quantity": 1.0,
+      "unit_price": 249.0,
+      "amount": 249.0
+    },
+    {
+      "name": "Enchanted Skin",
+      "quantity": 1.0,
+      "unit_price": 10805.0,
+      "amount": 10805.0
+    },
+    {
+      "name": "sea salt & coco",
+      "quantity": 1.0,
+      "unit_price": 2369.0,
+      "amount": 2369.0
+    },
+    {
+      "name": "Citrus Blossom&Cherry",
+      "quantity": 1.0,
+      "unit_price": 554.0,
+      "amount": 554.0
+    },
+    {
+      "name": "Золотое Яблоко Алматы - Курьер",
+      "quantity": 1.0,
+      "unit_price": 0.0,
+      "amount": 0.0
+    },
+    {
+      "name": "BROW ARCADE SLIM (Жеңілдік /скидка)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": -272.0
+    },
+    {
+      "name": "Gelee moussante physiopure (Жеңілдік /скидка)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": -456.0
+    },
+    {
+      "name": "Lash Cocoon (Жеңілдік /скидка)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": -1072.0
+    },
+    {
+      "name": "Cocnut (Жеңілдік /скидка)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": -25.0
+    },
+    {
+      "name": "Hyaluronic Acid (Жеңілдік /скидка)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": -24.0
+    },
+    {
+      "name": "sea salt & coco (Жеңілдік /скидка)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": -237.0
+    },
+    {
+      "name": "Citrus Blossom&Cherry (Жеңілдік /скидка)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": -56.0
+    }
+  ],
+  "subtotal": 26857.14,
+  "vat_rate": 12.0,
+  "vat_amount": 3222.86,
+  "total": 30080.0
+}

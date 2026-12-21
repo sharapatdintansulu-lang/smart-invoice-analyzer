@@ -1,0 +1,39 @@
+{
+  "supplier_name": "Sample Corner Shop 005",
+  "supplier_bin": "931895809316",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "SYN-005",
+  "document_date": "2025-06-01",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "Herbal tea",
+      "quantity": 3.0,
+      "unit_price": 7350.0,
+      "amount": 22050.0
+    },
+    {
+      "name": "Ceramic mug",
+      "quantity": 2.0,
+      "unit_price": 8200.0,
+      "amount": 16400.0
+    },
+    {
+      "name": "Grid notebook",
+      "quantity": 1.0,
+      "unit_price": 11900.0,
+      "amount": 11900.0
+    },
+    {
+      "name": "Flower honey",
+      "quantity": 1.0,
+      "unit_price": 5650.0,
+      "amount": 5650.0
+    }
+  ],
+  "subtotal": 50000.0,
+  "vat_rate": 12.0,
+  "vat_amount": 6000.0,
+  "total": 56000.0
+}

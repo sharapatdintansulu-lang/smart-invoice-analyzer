@@ -1,0 +1,63 @@
+{
+  "supplier_name": "ТОО ЯБЛОКО БЬЮТИ МАРКЕТ KZ",
+  "supplier_bin": "210540005587",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "2397826",
+  "document_date": "2026-03-03",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "HD Liquid Coverage",
+      "quantity": 1.0,
+      "unit_price": 3841.0,
+      "amount": 3841.0
+    },
+    {
+      "name": "LOOK UP",
+      "quantity": 1.0,
+      "unit_price": 2534.0,
+      "amount": 2534.0
+    },
+    {
+      "name": "PRIME EXPERT Glow skin",
+      "quantity": 1.0,
+      "unit_price": 1784.0,
+      "amount": 1784.0
+    },
+    {
+      "name": "Precise Brush",
+      "quantity": 1.0,
+      "unit_price": 1602.0,
+      "amount": 1602.0
+    },
+    {
+      "name": "Mattifying fixer HD",
+      "quantity": 1.0,
+      "unit_price": 1517.0,
+      "amount": 1517.0
+    },
+    {
+      "name": "Brow Super Fix 12H",
+      "quantity": 1.0,
+      "unit_price": 1259.0,
+      "amount": 1259.0
+    },
+    {
+      "name": "Artist Eye super slim",
+      "quantity": 1.0,
+      "unit_price": 644.0,
+      "amount": 644.0
+    },
+    {
+      "name": "Reward points (Жеңілдік /скидка)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": -3711.0
+    }
+  ],
+  "subtotal": 7651.92,
+  "vat_rate": 16.0,
+  "vat_amount": 1818.08,
+  "total": 9470.0
+}

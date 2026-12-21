@@ -1,0 +1,99 @@
+{
+  "supplier_name": "ТОО MAGNUM E-COMMERCE KAZAKHSTAN",
+  "supplier_bin": "210640039783",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "MGo_MGN-33038439",
+  "document_date": "2026-01-20",
+  "currency": "₸",
+  "line_items": [
+    {
+      "name": "Салфетки Фрекен Бок универсальные 30 х 38 см 3 шт",
+      "quantity": 1.0,
+      "unit_price": 479.0,
+      "amount": 479.0
+    },
+    {
+      "name": "Семечки Джинн солнечный великан соленые 100 гр",
+      "quantity": 1.0,
+      "unit_price": 499.0,
+      "amount": 499.0
+    },
+    {
+      "name": "Средство Domestos свежесть атлантики 750 мл",
+      "quantity": 1.0,
+      "unit_price": 1545.0,
+      "amount": 1545.0
+    },
+    {
+      "name": "Напиток Piala Ice Tea манго/ананас черный 1 л",
+      "quantity": 1.0,
+      "unit_price": 349.0,
+      "amount": 349.0
+    },
+    {
+      "name": "Соль Аралтуз йодированная помол №1 1 кг",
+      "quantity": 2.0,
+      "unit_price": 115.0,
+      "amount": 230.0
+    },
+    {
+      "name": "Лук репчатый Казахстан",
+      "quantity": 0.95,
+      "unit_price": 129.0,
+      "amount": 122.0
+    },
+    {
+      "name": "Средство для кухни Grass антижир 600 мл",
+      "quantity": 1.0,
+      "unit_price": 1829.0,
+      "amount": 1829.0
+    },
+    {
+      "name": "Морковь отборная Казахстан",
+      "quantity": 0.982,
+      "unit_price": 233.0,
+      "amount": 228.0
+    },
+    {
+      "name": "Зубная паста Splat Professional Длительная свежесть 100 мл",
+      "quantity": 1.0,
+      "unit_price": 1379.0,
+      "amount": 1379.0
+    },
+    {
+      "name": "Огурцы Миринда тепличные Казахстан",
+      "quantity": 0.462,
+      "unit_price": 2298.0,
+      "amount": 1061.0
+    },
+    {
+      "name": "Универсальный порошок Mr. Proper с отбеливателем 400 гр",
+      "quantity": 1.0,
+      "unit_price": 1149.0,
+      "amount": 1149.0
+    },
+    {
+      "name": "Сухарики Flint краб 100 гр",
+      "quantity": 1.0,
+      "unit_price": 265.0,
+      "amount": 265.0
+    },
+    {
+      "name": "Пакеты Paclan для мусора 30 л 50 х 60 см 20 шт",
+      "quantity": 1.0,
+      "unit_price": 559.0,
+      "amount": 559.0
+    },
+    {
+      "name": "Картофель фермерский Казахстан",
+      "quantity": 1.89,
+      "unit_price": 259.0,
+      "amount": 489.0
+    }
+  ],
+  "subtotal": null,
+  "vat_rate": 16.0,
+  "vat_amount": null,
+  "total": 10183.0
+}

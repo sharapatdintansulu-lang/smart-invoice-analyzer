@@ -1,0 +1,81 @@
+{
+  "supplier_name": "ТОО MAGNUM E-COMMERCE KAZAKHSTAN",
+  "supplier_bin": "210640039783",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "MGo_MGN-36008986",
+  "document_date": "2026-03-21",
+  "currency": "₸",
+  "line_items": [
+    {
+      "name": "Вафли Султан пломбир 400 гр",
+      "quantity": 1.0,
+      "unit_price": 749.0,
+      "amount": 749.0
+    },
+    {
+      "name": "Печенье Нива овсяное 750 гр",
+      "quantity": 1.0,
+      "unit_price": 1019.0,
+      "amount": 1019.0
+    },
+    {
+      "name": "Мука Цесна высший сорт 2 кг",
+      "quantity": 1.0,
+      "unit_price": 699.0,
+      "amount": 699.0
+    },
+    {
+      "name": "Капсулы для стирки Nuvo Professional для цветного белья 30 шт",
+      "quantity": 1.0,
+      "unit_price": 1999.0,
+      "amount": 1999.0
+    },
+    {
+      "name": "Драже Баян Сулу шоколадно-ореховое",
+      "quantity": 0.296,
+      "unit_price": 2200.0,
+      "amount": 651.0
+    },
+    {
+      "name": "Средство для мытья посуды Maolin с ароматом лимона 1,5 кг",
+      "quantity": 1.0,
+      "unit_price": 1159.0,
+      "amount": 1159.0
+    },
+    {
+      "name": "Прокладки Akira ночные 4 капли 4 упаковки по 7 шт",
+      "quantity": 1.0,
+      "unit_price": 1999.0,
+      "amount": 1999.0
+    },
+    {
+      "name": "Огурцы Миринда тепличные Казахстан",
+      "quantity": 0.798,
+      "unit_price": 1199.0,
+      "amount": 956.0
+    },
+    {
+      "name": "Спред Златые горы Сливочные берега 60% 180 гр",
+      "quantity": 1.0,
+      "unit_price": 249.0,
+      "amount": 249.0
+    },
+    {
+      "name": "Томаты черри Китай",
+      "quantity": 0.47,
+      "unit_price": 958.0,
+      "amount": 450.0
+    },
+    {
+      "name": "Картофель фермерский Казахстан",
+      "quantity": 1.968,
+      "unit_price": 299.0,
+      "amount": 588.0
+    }
+  ],
+  "subtotal": null,
+  "vat_rate": 16.0,
+  "vat_amount": null,
+  "total": 10518.0
+}

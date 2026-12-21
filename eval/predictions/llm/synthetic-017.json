@@ -1,0 +1,27 @@
+{
+  "supplier_name": "Fictional Supply House 017",
+  "supplier_bin": "856801661424",
+  "buyer_name": "Fictional Buyer Company 017",
+  "buyer_bin": "808124571045",
+  "document_number": "SYN-017",
+  "document_date": "2026-10-20",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "Herbal tea",
+      "quantity": 2.0,
+      "unit_price": 9850.0,
+      "amount": 19700.0
+    },
+    {
+      "name": "Ceramic mug",
+      "quantity": 1.0,
+      "unit_price": 2900.0,
+      "amount": 2900.0
+    }
+  ],
+  "subtotal": 19482.76,
+  "vat_rate": 16.0,
+  "vat_amount": 3117.24,
+  "total": 22600.0
+}

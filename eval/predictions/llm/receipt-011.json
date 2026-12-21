@@ -1,0 +1,111 @@
+{
+  "supplier_name": "ТОО ЯБЛОКО БЬЮТИ МАРКЕТ KZ",
+  "supplier_bin": "210540005587",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "332142",
+  "document_date": "2024-03-02",
+  "currency": null,
+  "line_items": [
+    {
+      "name": "brow fix gel",
+      "quantity": 1.0,
+      "unit_price": 3393.0,
+      "amount": 3393.0
+    },
+    {
+      "name": "hydrating cleanser",
+      "quantity": 1.0,
+      "unit_price": 4455.0,
+      "amount": 4455.0
+    },
+    {
+      "name": "Telescopic",
+      "quantity": 1.0,
+      "unit_price": 4241.0,
+      "amount": 4241.0
+    },
+    {
+      "name": "Longlasting lip pencil",
+      "quantity": 1.0,
+      "unit_price": 2887.0,
+      "amount": 2887.0
+    },
+    {
+      "name": "Prime Expert Anti red",
+      "quantity": 1.0,
+      "unit_price": 1578.0,
+      "amount": 1578.0
+    },
+    {
+      "name": "Overnight Cream",
+      "quantity": 1.0,
+      "unit_price": 1751.0,
+      "amount": 1751.0
+    },
+    {
+      "name": "PURE WHITE",
+      "quantity": 1.0,
+      "unit_price": 1375.0,
+      "amount": 1375.0
+    },
+    {
+      "name": "EXPERTA",
+      "quantity": 1.0,
+      "unit_price": 982.0,
+      "amount": 982.0
+    },
+    {
+      "name": "Золотое яблоко - Курьер",
+      "quantity": 1.0,
+      "unit_price": 0.0,
+      "amount": 0.0
+    },
+    {
+      "name": "brow fix gel (Жеңілдік /скидка)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": -679.0
+    },
+    {
+      "name": "hydrating cleanser (Жеңілдік /скидка)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": -891.0
+    },
+    {
+      "name": "Telescopic (Жеңілдік /скидка)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": -849.0
+    },
+    {
+      "name": "Longlasting lip pencil (Жеңілдік /скидка)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": -578.0
+    },
+    {
+      "name": "Prime Expert Anti red (Жеңілдік /скидка)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": -316.0
+    },
+    {
+      "name": "Overnight Cream (Жеңілдік /скидка)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": -351.0
+    },
+    {
+      "name": "EXPERTA (Жеңілдік /скидка)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": -197.0
+    }
+  ],
+  "subtotal": 15000.89,
+  "vat_rate": 12.0,
+  "vat_amount": 1800.11,
+  "total": 16801.0
+}

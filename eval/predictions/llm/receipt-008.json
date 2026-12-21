@@ -1,0 +1,33 @@
+{
+  "supplier_name": "ТОО ЯБЛОКО БЬЮТИ МАРКЕТ KZ",
+  "supplier_bin": "210540005587",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "1115329",
+  "document_date": "2025-03-25",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "liquid silk",
+      "quantity": 1.0,
+      "unit_price": 2644.0,
+      "amount": 2644.0
+    },
+    {
+      "name": "Sensibio H2O",
+      "quantity": 1.0,
+      "unit_price": 6167.0,
+      "amount": 6167.0
+    },
+    {
+      "name": "Золотое Яблоко Алматы - Курьер",
+      "quantity": 1.0,
+      "unit_price": 0.0,
+      "amount": 0.0
+    }
+  ],
+  "subtotal": 8811.0,
+  "vat_rate": 12.0,
+  "vat_amount": 944.04,
+  "total": 8811.0
+}

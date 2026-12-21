@@ -1,0 +1,123 @@
+{
+  "supplier_name": "ТОО MAGNUM E-COMMERCE KAZAKHSTAN",
+  "supplier_bin": "210640039783",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "MGo_MGN-26857066",
+  "document_date": "2025-09-06",
+  "currency": "₸",
+  "line_items": [
+    {
+      "name": "Соус соевый Синкан классический 500 мл",
+      "quantity": 1.0,
+      "unit_price": 660.0,
+      "amount": 660.0
+    },
+    {
+      "name": "Яйцо Казгер-кус 20 шт 65-72 гр",
+      "quantity": 1.0,
+      "unit_price": 1319.0,
+      "amount": 1319.0
+    },
+    {
+      "name": "Приправа Омега универсальная 150 гр",
+      "quantity": 1.0,
+      "unit_price": 532.0,
+      "amount": 532.0
+    },
+    {
+      "name": "Листья салата Казахстан",
+      "quantity": 0.622,
+      "unit_price": 2465.0,
+      "amount": 1533.0
+    },
+    {
+      "name": "Петрушка Казахстан",
+      "quantity": 0.218,
+      "unit_price": 2196.0,
+      "amount": 478.0
+    },
+    {
+      "name": "Укроп Казахстан",
+      "quantity": 0.21,
+      "unit_price": 2996.0,
+      "amount": 629.0
+    },
+    {
+      "name": "Бумага туалетная Карина Delicate Care 2-слойная 32 шт",
+      "quantity": 1.0,
+      "unit_price": 2499.0,
+      "amount": 2499.0
+    },
+    {
+      "name": "Огурцы Миринда тепличные Казахстан",
+      "quantity": 1.852,
+      "unit_price": 468.0,
+      "amount": 866.0
+    },
+    {
+      "name": "Диски ватные косметические Lady Cotton 100 шт + 20 шт",
+      "quantity": 1.0,
+      "unit_price": 545.0,
+      "amount": 545.0
+    },
+    {
+      "name": "Лук репчатый молодой Казахстан",
+      "quantity": 0.986,
+      "unit_price": 104.0,
+      "amount": 102.0
+    },
+    {
+      "name": "Соус Astoria Сырный для спагетти и гарниров 233 гр",
+      "quantity": 1.0,
+      "unit_price": 739.0,
+      "amount": 739.0
+    },
+    {
+      "name": "Соль Аралтуз йодированная помол №1 1 кг",
+      "quantity": 1.0,
+      "unit_price": 109.0,
+      "amount": 109.0
+    },
+    {
+      "name": "Кукуруза Bonduelle сладкая 212 мл",
+      "quantity": 1.0,
+      "unit_price": 599.0,
+      "amount": 599.0
+    },
+    {
+      "name": "Картофель молодой Казахстан",
+      "quantity": 1.992,
+      "unit_price": 209.0,
+      "amount": 416.0
+    },
+    {
+      "name": "Молоко Петропавловское 2,5% 0,9 л",
+      "quantity": 2.0,
+      "unit_price": 379.0,
+      "amount": 758.0
+    },
+    {
+      "name": "Томаты Казахстан",
+      "quantity": 1.874,
+      "unit_price": 488.0,
+      "amount": 914.0
+    },
+    {
+      "name": "Сыр Natige сулугуни белые сыры 45% 350 гр",
+      "quantity": 1.0,
+      "unit_price": 2925.0,
+      "amount": 2925.0
+    },
+    {
+      "name": "Зубная паста Dc 2080 Pro-Clinic для нормальных зубов и десен 125 гр",
+      "quantity": 1.0,
+      "unit_price": 1125.0,
+      "amount": 1125.0
+    }
+  ],
+  "subtotal": null,
+  "vat_rate": 12.0,
+  "vat_amount": null,
+  "total": 16748.0
+}

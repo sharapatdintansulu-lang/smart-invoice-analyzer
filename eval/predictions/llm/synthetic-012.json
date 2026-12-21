@@ -1,0 +1,33 @@
+{
+  "supplier_name": "Үлгі дүкені 012",
+  "supplier_bin": "142696282017",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "SYN-012",
+  "document_date": "2025-11-21",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "Шөп шайы",
+      "quantity": 2.0,
+      "unit_price": 6600.0,
+      "amount": 13200.0
+    },
+    {
+      "name": "Керамикалық кесе",
+      "quantity": 1.0,
+      "unit_price": 3900.0,
+      "amount": 3900.0
+    },
+    {
+      "name": "Тор көз дәптер",
+      "quantity": 1.0,
+      "unit_price": 5750.0,
+      "amount": 5750.0
+    }
+  ],
+  "subtotal": null,
+  "vat_rate": null,
+  "vat_amount": null,
+  "total": 22850.0
+}

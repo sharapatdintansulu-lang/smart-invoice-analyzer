@@ -1,0 +1,33 @@
+{
+  "supplier_name": "Sample Corner Shop 015",
+  "supplier_bin": "450997008497",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "SYN-015",
+  "document_date": "2026-04-18",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "Herbal tea",
+      "quantity": 3.0,
+      "unit_price": 1050.0,
+      "amount": 3150.0
+    },
+    {
+      "name": "Ceramic mug",
+      "quantity": 3.0,
+      "unit_price": 3250.0,
+      "amount": 9750.0
+    },
+    {
+      "name": "Grid notebook",
+      "quantity": 1.0,
+      "unit_price": 2850.0,
+      "amount": 2850.0
+    }
+  ],
+  "subtotal": 13577.59,
+  "vat_rate": 16.0,
+  "vat_amount": 2172.41,
+  "total": 15750.0
+}

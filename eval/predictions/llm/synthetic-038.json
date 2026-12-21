@@ -1,0 +1,39 @@
+{
+  "supplier_name": "Оқу жеткізушісі 038 ЖШС",
+  "supplier_bin": "798590543535",
+  "buyer_name": "Оқу сатып алушысы 038 ЖШС",
+  "buyer_bin": "011963184742",
+  "document_number": "SYN-038",
+  "document_date": "2026-09-02",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "Шөп шайы",
+      "quantity": 3.0,
+      "unit_price": 11800.0,
+      "amount": 35400.0
+    },
+    {
+      "name": "Керамикалық кесе",
+      "quantity": 3.0,
+      "unit_price": 8150.0,
+      "amount": 24450.0
+    },
+    {
+      "name": "Тор көз дәптер",
+      "quantity": 1.0,
+      "unit_price": 5200.0,
+      "amount": 5200.0
+    },
+    {
+      "name": "Гүл балы",
+      "quantity": 3.0,
+      "unit_price": 4300.0,
+      "amount": 12900.0
+    }
+  ],
+  "subtotal": 67198.28,
+  "vat_rate": 16.0,
+  "vat_amount": 10751.72,
+  "total": 77950.0
+}

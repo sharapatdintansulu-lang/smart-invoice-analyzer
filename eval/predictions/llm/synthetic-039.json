@@ -1,0 +1,27 @@
+{
+  "supplier_name": "Магазин Учебная лавка 039",
+  "supplier_bin": "907643617275",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "SYN-039",
+  "document_date": "2025-12-14",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "Чай травяной",
+      "quantity": 1.0,
+      "unit_price": 9300.0,
+      "amount": 9300.0
+    },
+    {
+      "name": "Керамическая кружка",
+      "quantity": 1.0,
+      "unit_price": 2200.0,
+      "amount": 2200.0
+    }
+  ],
+  "subtotal": 10267.86,
+  "vat_rate": 12.0,
+  "vat_amount": 1232.14,
+  "total": 11500.0
+}

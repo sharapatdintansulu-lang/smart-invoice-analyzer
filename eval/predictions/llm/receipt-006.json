@@ -1,0 +1,45 @@
+{
+  "supplier_name": "ТОО ЯБЛОКО БЬЮТИ МАРКЕТ KZ",
+  "supplier_bin": "210540005587",
+  "buyer_name": null,
+  "buyer_bin": null,
+  "document_number": "2194294",
+  "document_date": "2026-01-18",
+  "currency": "KZT",
+  "line_items": [
+    {
+      "name": "Wonder Match",
+      "quantity": 1.0,
+      "unit_price": 3424.0,
+      "amount": 3424.0
+    },
+    {
+      "name": "Hydrating face wash",
+      "quantity": 1.0,
+      "unit_price": 3582.0,
+      "amount": 3582.0
+    },
+    {
+      "name": "Correcteur «Retouche»",
+      "quantity": 1.0,
+      "unit_price": 2140.0,
+      "amount": 2140.0
+    },
+    {
+      "name": "Эксперт+Витамин С",
+      "quantity": 1.0,
+      "unit_price": 876.0,
+      "amount": 876.0
+    },
+    {
+      "name": "Золотое Яблоко Алматы - Курьер",
+      "quantity": 1.0,
+      "unit_price": 0.0,
+      "amount": 0.0
+    }
+  ],
+  "subtotal": 8639.65,
+  "vat_rate": 16.0,
+  "vat_amount": 1382.35,
+  "total": 10022.0
+}
